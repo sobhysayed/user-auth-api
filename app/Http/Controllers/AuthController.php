@@ -52,7 +52,7 @@ class AuthController extends Controller
             ], 403);
         }
 
-        $token = $user()->createToken('auth-api')->plainTextToken;
+        $token = $user->createToken('auth-api')->plainTextToken;
 
         return response()->json([
             'user' => $user,
