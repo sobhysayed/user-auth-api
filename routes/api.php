@@ -13,4 +13,6 @@ Route::post('v1/auth/login', [AuthController::class, 'login']);
 
 Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+    Route::post('/auth/logout-all', [AuthController::class, 'logoutAll']);
+
 });
