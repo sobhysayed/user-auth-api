@@ -1,4 +1,4 @@
-# Laravel Auth & User Management API
+# Laravel Auth
 
 A Laravel-based REST API for user authentication and management, including **registration, login, logout.
 
