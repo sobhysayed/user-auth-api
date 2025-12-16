@@ -9,10 +9,17 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::post('v1/auth/register', [AuthController::class, 'register']);
-Route::post('v1/auth/login', [AuthController::class, 'login']);
+Route::post('v1/auth/login', [AuthController::class, 'login'])->middleware();
 
 Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::post('/auth/logout-all', [AuthController::class, 'logoutAll']);
+});
 
+Route::get('v1/admin/users/active', function () {
+    return \App\Models\User::active()->get()    ;
+});
+
+Route::get('v1/admin/users/inactive', function () {
+    return \App\Models\User::inactive()->get()    ;
 });
