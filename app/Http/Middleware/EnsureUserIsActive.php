@@ -19,7 +19,7 @@ class EnsureUserIsActive
 
         if ($user && !$user->active) {
             return response()->json([
-                'message' => 'Your account is active'
+                'message' => 'Your account is inactive'
             ], 403);
         }
 
