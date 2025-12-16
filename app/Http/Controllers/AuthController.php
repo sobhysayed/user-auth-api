@@ -46,12 +46,6 @@ class AuthController extends Controller
             ], 401);
         }
 
-        if (!$user->active) {
-            return response()->json([
-                'message' => 'Account is disabled',
-            ], 403);
-        }
-
         $token = $user->createToken('auth-api')->plainTextToken;
 
         return response()->json([
